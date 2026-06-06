@@ -1,0 +1,459 @@
+:root {
+    --color-primary: #4c0519;    /* Rojo vino muy profundo para estructuras */
+    --color-secondary: #991b1b;  /* Rojo ladrillo intenso para botones principales y acentos */
+    --color-success: #16a34a;    /* Verde para estados estables */
+    --color-warning: #d97706;    /* Oro viejo / Bronce para alertas moderadas */
+    --color-danger: #b91c1c;     /* Rojo vivo para alertas críticas */
+    --color-bg: #0b0707;         /* Fondo general negro con un ligerísimo matiz cálido */
+    --color-card: #181111;       /* Tarjetas gris grafito rojizo muy oscuro */
+    --color-text: #f3f4f6;       /* Texto claro de alta legibilidad */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+
+body { 
+    background-color: var(--color-bg); 
+    color: var(--color-text); 
+    line-height: 1.6; 
+}
+
+/* =======================================================
+   NAVEGACIÓN SUPERIOR (Elegante con transparencias)
+   ======================================================= */
+.tab-navigation { 
+    background-color: rgba(24, 17, 17, 0.95); 
+    backdrop-filter: blur(12px); 
+    display: flex; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+    position: fixed; 
+    top: 0; 
+    left: 0;
+    width: 100%;
+    z-index: 1000; 
+    border-bottom: 1px solid rgba(153, 27, 27, 0.2); /* Sutil línea roja ladrillo */
+    padding: 0.4rem 0;
+}
+
+.tab-link { 
+    background: none; 
+    border: none; 
+    color: #9ca3af; 
+    padding: 0.9rem 1.6rem; 
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+    border-radius: 6px;
+    margin: 0.15rem;
+}
+
+.tab-link:hover {
+    color: #ffffff;
+    background-color: rgba(153, 27, 27, 0.1);
+}
+
+.tab-link.active { 
+    color: white; 
+    background-color: var(--color-secondary); /* Resalta en Rojo Ladrillo */
+    box-shadow: 0 4px 12px rgba(153, 27, 27, 0.4);
+}
+
+/* =======================================================
+   PORTADA DE LA IMAGEN SOLICITADA (100% PANTALLA)
+   ======================================================= */
+header { 
+    position: relative;
+    /* Capa superior oscura con un tinte vino para amalgamar la foto */
+    background: linear-gradient(rgba(11, 7, 7, 0.6), rgba(11, 7, 7, 1)), 
+                url('https://cdn.oreateai.com/aiimage/strategy/25f03f51cd49488e810b1f2ec91ec001.jpg') no-repeat center center/cover;
+    color: white; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;    
+    height: 100vh; 
+    width: 100%;           
+    text-align: center;
+    padding: 0 1.5rem;
+    transition: all 0.4s ease-in-out;
+}
+
+header h1 { 
+    font-size: 4rem; 
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -2px; 
+    text-transform: uppercase;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.95);
+    margin-bottom: 1rem;
+}
+
+header .sub-guia {
+    font-size: 1.1rem;
+    color: #8a7a7a; /* Gris cálido */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* =======================================================
+   CONTENEDORES PRINCIPALES DE LOS MÓDULOS
+   ======================================================= */
+main {
+    padding-top: 5rem;
+}
+
+.tab-content { 
+    display: none; 
+    max-width: 1100px; 
+    margin: 2rem auto; 
+    padding: 0 1.5rem; 
+}
+
+.tab-content.active-content { 
+    display: block; 
+    animation: fadeIn 0.5s ease; 
+}
+
+.btn-volver {
+    background-color: #271c1c;
+    color: #9ca3af;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.btn-volver:hover {
+    color: white;
+    background-color: #3f2d2d;
+}
+
+.modulo-card { 
+    background: var(--color-card); 
+    padding: 2.5rem; 
+    border-radius: 16px; 
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9); 
+    border: 1px solid #2d2020; 
+}
+
+.modulo-header h2 { 
+    color: #ffffff; 
+    font-size: 1.8rem; 
+    margin-bottom: 0.5rem; 
+    text-transform: uppercase;
+}
+
+.contexto-provincial { 
+    color: #b0a3a3; 
+    font-size: 0.95rem; 
+    margin-bottom: 1.5rem; 
+}
+
+/* =======================================================
+   APARTADO OBLIGATORIO: TABLAS DE CASOS DE ESTUDIO
+   ======================================================= */
+.casos-estudio-box {
+    background-color: #0f0a0a;
+    border: 1px solid #332222;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.casos-estudio-box h4 {
+    color: #fca5a5; /* Rojo suave para títulos secundarios */
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.casos-estudio-box p {
+    font-size: 0.9rem;
+    color: #9ca3af;
+    margin-bottom: 1rem;
+}
+
+.casos-estudio-box table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.casos-estudio-box th, .casos-estudio-box td {
+    padding: 0.6rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #241818;
+}
+
+.casos-estudio-box th {
+    background-color: #1e1414;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.casos-estudio-box td {
+    color: #e5e7eb;
+}
+
+.resultado-esperado {
+    font-style: italic;
+    border-left: 3px solid var(--color-success);
+    padding-left: 0.75rem;
+}
+
+/* Estructura dual */
+.modulo-layout { 
+    display: flex; 
+    gap: 2.5rem; 
+    flex-wrap: wrap; 
+}
+
+.col-formulario { flex: 1; min-width: 310px; }
+.col-resultados { flex: 1.2; min-width: 310px; }
+
+/* Formularios estilizados en sintonía */
+.form-group { 
+    display: flex; 
+    flex-direction: column; 
+    margin-bottom: 1.3rem; 
+}
+
+.form-group label { 
+    font-weight: 600; 
+    font-size: 0.85rem; 
+    margin-bottom: 0.5rem; 
+    color: #b0a3a3; 
+    text-transform: uppercase;
+}
+
+.form-group input { 
+    padding: 0.85rem; 
+    background-color: #241a1a;
+    border: 1px solid #3d2b2b; 
+    border-radius: 8px; 
+    font-size: 1rem; 
+    color: white;
+    transition: all 0.3s; 
+}
+
+.form-group input:focus { 
+    outline: none; 
+    border-color: var(--color-secondary); 
+    box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.3); 
+    background-color: #1a1212;
+}
+
+.btn-group { 
+    display: flex; 
+    gap: 1rem; 
+    margin-top: 1.5rem; 
+}
+
+button { 
+    padding: 0.9rem 1.4rem; 
+    border: none; 
+    border-radius: 8px; 
+    font-weight: 700; 
+    text-transform: uppercase;
+    cursor: pointer; 
+    transition: all 0.2s ease; 
+}
+
+.btn-calcular { background-color: var(--color-secondary); color: white; flex: 2; }
+.btn-calcular:hover { background-color: #b91c1c; }
+.btn-limpiar { background-color: #4b3535; color: #f3f4f6; flex: 1; }
+.btn-limpiar:hover { background-color: #5c4141; }
+
+/* Alertas de salida dinámicas */
+.alerta-box { 
+    padding: 1.5rem; 
+    border-radius: 10px; 
+    margin-bottom: 1.5rem; 
+    font-size: 1rem; 
+    border: 2px solid transparent; 
+}
+
+.estado-normal { background-color: rgba(22, 163, 74, 0.12); border-color: #16a34a; color: #4ade80; }
+.estado-alerta { background-color: rgba(217, 119, 6, 0.12); border-color: #d97706; color: #fbbf24; }
+.estado-critico { background-color: rgba(185, 28, 28, 0.15); border-color: #b91c1c; color: #fca5a5; }
+
+.tarjeta-analisis { 
+    background: #201616; 
+    border: 1px solid #362525; 
+    padding: 1.5rem; 
+    border-radius: 12px; 
+    border-top: 5px solid #8a7a7a; 
+}
+
+.tarjeta-analisis h4 { 
+    font-size: 1rem; 
+    color: #ffffff; 
+    margin-bottom: 0.5rem; 
+    text-transform: uppercase;
+}
+
+.dato-resaltado { 
+    font-size: 2rem; 
+    font-weight: 800; 
+    color: #ffffff; 
+    margin: 0.5rem 0; 
+}
+
+.hidden { display: none !important; }
+
+/* =======================================================
+   PIE DE PÁGINA (Frase solemne)
+   ======================================================= */
+footer { 
+    text-align: center; 
+    padding: 4rem 2rem 3rem 2rem; 
+    background-color: #0b0707; 
+}
+
+.frase-reflexion { 
+    color: #5e4f4f; /* Gris ceniza oscuro, intencionalmente discreto */
+    font-size: 0.95rem; 
+    max-width: 750px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+/* =======================================================
+   DISEÑO RESPONSIVO (MOBILE FIRST)
+   ======================================================= */
+@media (max-width: 768px) { 
+    .tab-navigation { padding: 0.2rem 0; }
+    .tab-link { padding: 0.6rem 0.8rem; font-size: 0.75rem; margin: 0.1rem; }
+    header h1 { font-size: 2.3rem; }
+    header .sub-guia { font-size: 0.9rem; }
+    .modulo-card { padding: 1.25rem; }
+    .casos-estudio-box { padding: 1rem; overflow-x: auto; }
+    .modulo-layout { flex-direction: column; gap: 1.5rem; } 
+    .col-formulario, .col-resultados { flex: 1 1 100%; min-width: 0; } 
+}
+/* =======================================================
+   AJUSTES DE NAVEGACIÓN COMPUESTA
+   ======================================================= */
+.tab-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 2rem;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+}
+
+.nav-developer {
+    display: flex;
+    align-items: center;
+}
+
+.dev-link-top {
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(153, 27, 27, 0.4);
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.dev-link-top:hover {
+    color: white;
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 8px rgba(153, 27, 27, 0.4);
+}
+
+/* =======================================================
+   ESTILOS DE CRÉDITOS EN EL FOOTER
+   ======================================================= */
+.footer-credits {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.dev-name {
+    font-size: 1.1rem;
+    color: #e5e7eb;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+.dev-name strong {
+    color: #ffffff; /* Resalte sutil en tono rojizo claro */
+}
+
+.dev-portfolio {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.dev-link {
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.dev-link:hover {
+    color: var(--color-secondary); /* Cambio al color de acento al pasar el mouse */
+}
+
+.divider {
+    color: #3d2b2b;
+}
+
+.footer-hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #3d2b2b, transparent);
+    margin: 1.5rem auto;
+    max-width: 600px;
+}
+
+/* Ajuste responsivo para pantallas pequeñas */
+@media (max-width: 768px) {
+    .tab-navigation {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.4rem 0.5rem;
+    }
+    .dev-link-top {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.7rem;
+    }
+    .dev-portfolio {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    .divider {
+        display: none;
+    }
+}

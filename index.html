@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Paz a la Lupa: Tu Escudo Económico</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+   <nav class="tab-navigation">
+        <div class="nav-links">
+            <button class="tab-link" onclick="abrirModulo(event, 'carburantes')">Carburantes</button>
+            <button class="tab-link" onclick="abrirModulo(event, 'alimentos')">Alimentos</button>
+            <button class="tab-link" onclick="abrirModulo(event, 'transporte')">Transporte</button>
+            <button class="tab-link" onclick="abrirModulo(event, 'poder-adquisitivo')">Presupuesto</button>
+        </div>
+        <div class="nav-developer">
+            <a href="https://github.com/yhas2022/proyecto_final_web_crisis" target="_blank" class="dev-link-top">GitHub</a>
+        </div>
+    </nav>
+
+    <header id="main-cover">
+        <div class="header-content">
+            <h1>La Paz a la Lupa:<br>Tu Escudo Económico</h1>
+            <p class="sub-guia">Selecciona una herramienta en el menú superior para comenzar</p>
+        </div>
+    </header>
+
+    <main>
+        <div id="carburantes" class="tab-content">
+            <button class="btn-volver" onclick="volverAPortada()">← Volver al Inicio</button>
+            <section class="modulo-card">
+                <div class="modulo-header">
+                    <h2>Monitor de Abastecimiento de Carburantes</h2>
+                    <p class="contexto-provincial">
+                        <strong>¿Qué estamos resolviendo?:</strong> Evaluamos la durabilidad de la reserva de combustible de una estación de servicio frente a las compras de pánico o filas extraordinarias.
+                    </p>
+                </div>
+
+                <div class="casos-estudio-box">
+                    <h4>Casos de estudio para probar</h4>
+                    <p>Utiliza los siguientes datos predefinidos para comprobar el correcto funcionamiento del simulador:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Dato</th>
+                                <th>Valor de Prueba</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Reserva inicial</td><td>10000 litros</td></tr>
+                            <tr><td>Consumo diario</td><td>1200 litros</td></tr>
+                            <tr><td>Reabastecimiento diario</td><td>300 litros</td></tr>
+                            <tr><td>Nivel crítico</td><td>2000 litros</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="resultado-esperado"><strong>Resultado esperado:</strong> La página debe calcular aproximadamente en cuántos días la reserva llegará al nivel crítico.</p>
+                </div>
+
+                <div class="modulo-layout">
+                    <div class="col-formulario">
+                        <form id="form-carburantes" onsubmit="event.preventDefault(); procesarCarburantes();">
+                            <div class="form-group">
+                                <label for="carb-inicial">Cantidad Inicial de Carburante (Litros):</label>
+                                <input type="number" id="carb-inicial" required min="1" placeholder="Ej. 10000">
+                            </div>
+                            <div class="form-group">
+                                <label for="carb-consumo">Consumo Diario Estimado (Litros):</label>
+                                <input type="number" id="carb-consumo" required min="1" placeholder="Ej. 1200">
+                            </div>
+                            <div class="form-group">
+                                <label for="carb-reabastecimiento">Reabastecimiento Diario (Litros):</label>
+                                <input type="number" id="carb-reabastecimiento" required min="0" placeholder="Ej. 300">
+                            </div>
+                            <div class="form-group">
+                                <label for="carb-critico">Nivel Crítico de Reserva (Litros):</label>
+                                <input type="number" id="carb-critico" required min="0" placeholder="Ej. 2000">
+                            </div>
+                            <div class="btn-group">
+                                <button type="submit" class="btn-calcular">Ejecutar Simulación</button>
+                                <button type="button" class="btn-limpiar" onclick="limpiarModulo('form-carburantes', 'res-carburantes-alerta', 'res-carburantes-comparativo')">Restablecer</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-resultados">
+                        <div id="res-carburantes-alerta" class="alerta-box hidden"></div>
+                        <div id="res-carburantes-comparativo" class="hidden"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="alimentos" class="tab-content">
+            <button class="btn-volver" onclick="volverAPortada()">← Volver al Inicio</button>
+            <section class="modulo-card">
+                <div class="modulo-header">
+                    <h2>Calculadora de Precios de la Canasta Familiar</h2>
+                    <p class="contexto-provincial">
+                        <strong>¿Qué estamos resolviendo?:</strong> Medimos el impacto del incremento de precios de productos específicos del mercado sobre el presupuesto total de compras.
+                    </p>
+                </div>
+
+                <div class="casos-estudio-box">
+                    <h4>Casos de estudio para probar</h4>
+                    <p>Utiliza los siguientes datos de prueba secuenciales para comprobar la tabla comparativa:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio Anterior</th>
+                                <th>Precio Actual</th>
+                                <th>Cantidad Mensual</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Arroz</td><td>8 Bs</td><td>11 Bs</td><td>10 unidades</td></tr>
+                            <tr><td>Papa</td><td>7 Bs</td><td>10 Bs</td><td>8 unidades</td></tr>
+                            <tr><td>Aceite</td><td>12 Bs</td><td>18 Bs</td><td>4 unidades</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="resultado-esperado"><strong>Resultado esperado:</strong> La página debe calcular el gasto anterior, el gasto actual y la diferencia de los productos evaluados.</p>
+                </div>
+
+                <div class="modulo-layout">
+                    <div class="col-formulario">
+                        <form id="form-alimentos" onsubmit="event.preventDefault(); procesarAlimentos();">
+                            <div class="form-group">
+                                <label for="ali-producto">Nombre del Producto Alimenticio:</label>
+                                <input type="text" id="ali-producto" required placeholder="Ej. Arroz, Papa, Aceite">
+                            </div>
+                            <div class="form-group">
+                                <label for="ali-anterior">Precio Anterior por Unidad (Bs):</label>
+                                <input type="number" id="ali-anterior" step="0.1" required min="0.1" placeholder="Ej. 8">
+                            </div>
+                            <div class="form-group">
+                                <label for="ali-actual">Precio Actual por Unidad (Bs):</label>
+                                <input type="number" id="ali-actual" step="0.1" required min="0.1" placeholder="Ej. 11">
+                            </div>
+                            <div class="form-group">
+                                <label for="ali-cantidad">Cantidad Consumida (Mensual):</label>
+                                <input type="number" id="ali-cantidad" step="0.1" required min="0.1" placeholder="Ej. 10">
+                            </div>
+                            <div class="btn-group">
+                                <button type="submit" class="btn-calcular">Analizar Variación</button>
+                                <button type="button" class="btn-limpiar" onclick="limpiarModulo('form-alimentos', 'res-alimentos-alerta', 'res-alimentos-comparativo')">Restablecer</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-resultados">
+                        <div id="res-alimentos-alerta" class="alerta-box hidden"></div>
+                        <div id="res-alimentos-comparativo" class="hidden"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="transporte" class="tab-content">
+            <button class="btn-volver" onclick="volverAPortada()">← Volver al Inicio</button>
+            <section class="modulo-card">
+                <div class="modulo-header">
+                    <h2>Costo de Transporte por Desvíos Urbanos</h2>
+                    <p class="contexto-provincial">
+                        <strong>¿Qué estamos resolviendo?:</strong> Bloqueos o desvíos obligan a tomar rutas alternas más largas. Este módulo calcula el gasto monetario extra debido al incremento de kilometraje.
+                    </p>
+                </div>
+
+                <div class="casos-estudio-box">
+                    <h4>Casos de estudio para probar</h4>
+                    <p>Prueba el simulador de desvíos viales con estos parámetros definidos:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Dato</th>
+                                <th>Valor de Prueba</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Distancia normal</td><td>10 km</td></tr>
+                            <tr><td>Distancia con desvío</td><td>16 km</td></tr>
+                            <tr><td>Costo por km</td><td>2 Bs</td></tr>
+                            <tr><td>Viajes por semana</td><td>5</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="resultado-esperado"><strong>Resultado esperado:</strong> La página debe calcular el gasto adicional semanal provocado por el desvío.</p>
+                </div>
+
+                <div class="modulo-layout">
+                    <div class="col-formulario">
+                        <form id="form-transporte" onsubmit="event.preventDefault(); procesarTransporte();">
+                            <div class="form-group">
+                                <label for="trans-dist-normal">Distancia Regular de la Ruta (Km):</label>
+                                <input type="number" id="trans-dist-normal" step="0.1" required min="0.1" placeholder="Ej. 10">
+                            </div>
+                            <div class="form-group">
+                                <label for="trans-dist-desvio">Distancia con Desvío/Bloqueo (Km):</label>
+                                <input type="number" id="trans-dist-desvio" step="0.1" required min="0.1" placeholder="Ej. 16">
+                            </div>
+                            <div class="form-group">
+                                <label for="trans-costo-km">Costo Operativo o de Pasaje por Km (Bs):</label>
+                                <input type="number" id="trans-costo-km" step="0.1" required min="0.1" placeholder="Ej. 2">
+                            </div>
+                            <div class="form-group">
+                                <label for="trans-viajes">Número de Viajes por Semana:</label>
+                                <input type="number" id="trans-viajes" required min="1" placeholder="Ej. 5">
+                            </div>
+                            <div class="btn-group">
+                                <button type="submit" class="btn-calcular">Calcular Costo Extra</button>
+                                <button type="button" class="btn-limpiar" onclick="limpiarModulo('form-transporte', 'res-transporte-alerta', 'res-transporte-comparativo')">Restablecer</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-resultados">
+                        <div id="res-transporte-alerta" class="alerta-box hidden"></div>
+                        <div id="res-transporte-comparativo" class="hidden"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="poder-adquisitivo" class="tab-content">
+            <button class="btn-volver" onclick="volverAPortada()">← Volver al Inicio</button>
+            <section class="modulo-card">
+                <div class="modulo-header">
+                    <h2>Balance de Presupuesto Familiar Semanal / Mensual</h2>
+                    <p class="contexto-provincial">
+                        <strong>¿Qué estamos resolviendo?:</strong> Evaluamos de manera directa si tus fondos disponibles actuales logran cubrir el total de tus compras proyectadas en condiciones de mercado variables.
+                    </p>
+                </div>
+
+                <div class="casos-estudio-box">
+                    <h4>Casos de estudio para probar</h4>
+                    <p>Verifica el balance y la capacidad de pago con la siguiente combinación financiera:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Dato</th>
+                                <th>Valor de Prueba</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Presupuesto disponible</td><td>500 Bs</td></tr>
+                            <tr><td>Total de compra</td><td>580 Bs</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="resultado-esperado"><strong>Resultado esperado:</strong> La página debe mostrar claramente que el presupuesto no alcanza y calcular exactamente cuánto dinero falta.</p>
+                </div>
+
+                <div class="modulo-layout">
+                    <div class="col-formulario">
+                        <form id="form-poder" onsubmit="event.preventDefault(); procesarPoderAdquisitivo();">
+                            <div class="form-group">
+                                <label for="poder-ingreso">Presupuesto Disponible (Bs):</label>
+                                <input type="number" id="poder-ingreso" required min="1" placeholder="Ej. 500">
+                            </div>
+                            <div class="form-group">
+                                <label for="poder-gasto-actual">Total de la Compra Realizada (Bs):</label>
+                                <input type="number" id="poder-gasto-actual" required min="0" placeholder="Ej. 580">
+                            </div>
+                            <div class="btn-group">
+                                <button type="submit" class="btn-calcular">Analizar Presupuesto</button>
+                                <button type="button" class="btn-limpiar" onclick="limpiarModulo('form-poder', 'res-poder-alerta', 'res-poder-comparativo')">Restablecer</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-resultados">
+                        <div id="res-poder-alerta" class="alerta-box hidden"></div>
+                        <div id="res-poder-comparativo" class="hidden"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+   <footer>
+        <div class="footer-credits">
+            <p class="dev-name">Desarrollado por: <strong>Yhasbel Guarachi</strong></p>
+            <div class="dev-portfolio">
+                <a href="https://github.com/yhas2022/proyecto_final_web_crisis" target="_blank" class="dev-link">Repositorio GitHub</a>
+                <span class="divider">|</span>
+                <a href="#" target="_blank" class="dev-link">Sitio Web Oficial</a> 
+                </div>
+        </div>
+        <hr class="footer-hr">
+        <p class="frase-reflexion">"Por muy larga que sea la tormenta, el sol siempre vuelve a brillar. Bolivia ha pasado pruebas duras antes y el país siempre ha sabido levantarse. La patria se construye dialogando y unidos saldremos adelante."</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>
